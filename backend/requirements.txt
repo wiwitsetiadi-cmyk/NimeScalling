@@ -1,0 +1,15 @@
+# Library backend. PyTorch dan basicsr/realesrgan TIDAK ada di sini karena
+# dipasang terpisah (lihat README):
+#   1. PyTorch  : perintah dari pytorch.org (CUDA atau CPU)
+#   2. pip install -r requirements.txt
+#   3. python scripts/install_deps.py
+# Versi akan dikunci setelah seluruh fase berjalan.
+fastapi
+uvicorn
+python-multipart
+python-dotenv
+Pillow
+opencv-python
+numpy
+requests
+tqdm

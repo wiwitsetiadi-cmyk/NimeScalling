@@ -41,6 +41,9 @@ class Settings:
     tile_pad: int
     ttl_seconds: int      # umur file sementara sebelum dihapus
     weights_dir: Path
+    max_upload_mb: int    # ukuran maksimum file upload
+    max_queue: int        # jumlah job yang boleh menunggu (di luar yang diproses)
+    temp_dir: Path        # folder hasil sementara
 
 
 def load_settings():
@@ -60,6 +63,9 @@ def load_settings():
         tile_pad=_int("TILE_PAD", 10),
         ttl_seconds=_int("TTL_SECONDS", 3600, minimum=1),
         weights_dir=Path(os.environ.get("WEIGHTS_DIR", BASE_DIR / "weights")),
+        max_upload_mb=_int("MAX_UPLOAD_MB", 10, minimum=1),
+        max_queue=_int("MAX_QUEUE", 5, minimum=1),
+        temp_dir=Path(os.environ.get("TEMP_DIR", BASE_DIR / "tmp")),
     )
 
 

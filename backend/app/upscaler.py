@@ -82,6 +82,11 @@ class Upscaler:
             )
         return self._model[jenis]
 
+    def muat_semua(self):
+        """Muat semua model sekarang (dipakai saat server start)."""
+        for jenis in MODEL_CONFIG:
+            self._muat(jenis)
+
     def upscale(self, img, jenis):
         """Upscale array BGR/BGRA uint8 sebesar x4. Mengembalikan array hasil."""
         upsampler = self._muat(jenis)
