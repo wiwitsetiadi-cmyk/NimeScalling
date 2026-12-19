@@ -7,3 +7,5 @@ node_modules/
 .ipynb_checkpoints/
 output/
 .vscode/
+tmp/
+.pytest_cache/
