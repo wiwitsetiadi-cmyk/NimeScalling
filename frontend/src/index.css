@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0D1B2A;
+  --color-surface: #142538;
+  --color-elevated: #1B314A;
+  --color-border-subtle: #27415E;
+  --color-primary: #F4F6F9;
+  --color-secondary: #9FB1C6;
+  --color-on-accent: #0B1521;
+  --color-accent-primary: #F4C430;
+  --color-accent-primary-hover: #FFD452;
+  --color-accent-playful: #E06D53;
+  --color-status-success: #34D399;
+  --color-status-error: #F87171;
+  --font-sans: system-ui, -apple-system, sans-serif;
+}
+
+:root { color-scheme: dark; }
+body { @apply bg-canvas text-primary font-sans; }
