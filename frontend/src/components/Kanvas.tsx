@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { JobState, Kiriman } from '../hooks/useJob'
 import Hasil from './Hasil'
 
@@ -20,8 +20,16 @@ interface Props {
 }
 
 export default function Kanvas({ state, onCobaLagi, onBaru }: Props) {
+  const bagian = useRef<HTMLElement>(null)
+
+  // Di HP, kanvas ada di bawah form: gulir supaya proses terlihat
+  useEffect(() => {
+    if (state.fase === 'proses') bagian.current?.scrollIntoView({ block: 'nearest' })
+  }, [state.fase])
+
   return (
     <section
+      ref={bagian}
       aria-live="polite"
       className="flex min-h-80 min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border-subtle bg-surface p-4 text-center"
     >
@@ -29,7 +37,7 @@ export default function Kanvas({ state, onCobaLagi, onBaru }: Props) {
         <>
           <span aria-hidden="true" className="size-10 rounded-[10px] border-2 border-accent-playful" />
           <p className="text-sm text-secondary">
-            Unggah gambar di panel kiri untuk memulai upscale 4x.
+            Unggah gambar untuk memulai upscale 4x.
           </p>
         </>
       )}

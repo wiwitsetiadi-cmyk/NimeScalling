@@ -6,13 +6,14 @@ import Dropzone from './Dropzone'
 interface Props {
   health: HealthResponse | null
   sibuk: boolean
+  errorServer: string | null
   putaran: number // naik saat "Proses Gambar Baru"
   errorKirim: string | null
   onGantiFile: () => void
   onSubmit: (gambar: GambarDipilih, model: ModelName, compare: boolean) => void
 }
 
-export default function UpscalePanel({ health, sibuk, putaran, errorKirim, onGantiFile, onSubmit }: Props) {
+export default function UpscalePanel({ health, sibuk, errorServer, putaran, errorKirim, onGantiFile, onSubmit }: Props) {
   const [gambar, setGambar] = useState<GambarDipilih | null>(null)
   const [errorBaca, setErrorBaca] = useState<string | null>(null)
   const [model, setModel] = useState<ModelName>('foto')
@@ -47,7 +48,7 @@ export default function UpscalePanel({ health, sibuk, putaran, errorKirim, onGan
   const penuh = health !== null && health.queue_length >= health.max_queue
 
   let alasan: string | null = null
-  if (!health) alasan = 'Menunggu server.'
+  if (!health) alasan = errorServer ?? 'Menunggu server.'
   else if (penuh) alasan = 'Antrean penuh, coba lagi sebentar.'
 
   return (
