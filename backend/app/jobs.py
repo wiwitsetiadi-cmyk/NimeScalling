@@ -11,6 +11,7 @@ import numpy as np
 
 from app.bicubic import bicubic
 from app.config import Settings
+from app.evaluation import evaluasi, ke_json
 from app.storage import Storage
 from app.upscaler import SCALE, Upscaler
 
@@ -35,6 +36,9 @@ class Job:
     duration_seconds: Optional[float] = None
     error: Optional[str] = None
     selesai_pada: Optional[float] = None
+    jenis: str = "upscale"  # "upscale" atau "evaluate"
+    models: tuple = ()  # model yang dievaluasi (hanya untuk jenis "evaluate")
+    hasil_evaluasi: Optional[dict] = None
 
 
 class JobManager:
@@ -66,9 +70,16 @@ class JobManager:
     # ---- dipakai endpoint ----
     def submit(self, img, model, compare):
         tinggi, lebar = img.shape[:2]
-        job = Job(id=uuid.uuid4().hex, model=model, compare=compare,
-                  input_width=lebar, input_height=tinggi, img=img)
+        return self._masukkan(Job(id=uuid.uuid4().hex, model=model, compare=compare,
+                                  input_width=lebar, input_height=tinggi, img=img))
 
+    def submit_evaluasi(self, img, models):
+        tinggi, lebar = img.shape[:2]
+        return self._masukkan(Job(id=uuid.uuid4().hex, model="+".join(models), compare=True,
+                                  input_width=lebar, input_height=tinggi, img=img,
+                                  jenis="evaluate", models=tuple(models)))
+
+    def _masukkan(self, job):
         with self._lock:
             self._jobs[job.id] = job
         try:
@@ -100,6 +111,14 @@ class JobManager:
         job.status = "processing"
         mulai = time.perf_counter()
         try:
+            if job.jenis == "evaluate":
+                metode = {f"ai_{m}": (lambda lr, m=m: self.upscaler.upscale(lr, m))
+                          for m in job.models}
+                job.hasil_evaluasi = ke_json(evaluasi(job.img, metode))
+                job.duration_seconds = round(time.perf_counter() - mulai, 2)
+                job.status = "done"
+                return
+
             hasil = self.upscaler.upscale(job.img, job.model)
             self.storage.simpan(job.id, "ai", hasil)
 

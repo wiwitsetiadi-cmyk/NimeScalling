@@ -26,3 +26,29 @@ class HealthResponse(BaseModel):
     max_upload_mb: int
     max_queue: int
     queue_length: int
+
+
+class MetricSet(BaseModel):
+    psnr: Optional[float]  # null bila kedua gambar identik (PSNR tak hingga)
+    ssim: float
+    psnr_y: Optional[float]
+    ssim_y: float
+
+
+class EvaluateResult(BaseModel):
+    hr_width: int
+    hr_height: int
+    lr_width: int
+    lr_height: int
+    metrics: dict[str, MetricSet]  # kunci: bicubic, ai_foto, ai_anime
+
+
+class EvaluateResponse(BaseModel):
+    id: str
+    status: Literal["queued", "processing", "done", "failed"]
+    models: list[Literal["foto", "anime"]]
+    input_width: int
+    input_height: int
+    duration_seconds: Optional[float] = None
+    error: Optional[str] = None
+    result: Optional[EvaluateResult] = None
