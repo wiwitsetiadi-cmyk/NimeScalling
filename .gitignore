@@ -9,3 +9,5 @@ output/
 .vscode/
 tmp/
 .pytest_cache/
+backend/dataset_uji/
+backend/output/
