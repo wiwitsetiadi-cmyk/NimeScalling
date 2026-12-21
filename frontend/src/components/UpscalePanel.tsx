@@ -6,10 +6,12 @@ import Dropzone from './Dropzone'
 interface Props {
   health: HealthResponse | null
   sibuk: boolean
+  errorKirim: string | null
+  onGantiFile: () => void
   onSubmit: (gambar: GambarDipilih, model: ModelName, compare: boolean) => void
 }
 
-export default function UpscalePanel({ health, sibuk, onSubmit }: Props) {
+export default function UpscalePanel({ health, sibuk, errorKirim, onGantiFile, onSubmit }: Props) {
   const [gambar, setGambar] = useState<GambarDipilih | null>(null)
   const [errorBaca, setErrorBaca] = useState<string | null>(null)
   const [model, setModel] = useState<ModelName>('foto')
@@ -17,6 +19,7 @@ export default function UpscalePanel({ health, sibuk, onSubmit }: Props) {
   const urutan = useRef(0)
 
   async function pilih(file: File) {
+    onGantiFile()
     const nomor = ++urutan.current
     try {
       const hasil = await bacaGambar(file)
@@ -32,6 +35,7 @@ export default function UpscalePanel({ health, sibuk, onSubmit }: Props) {
 
   // Dihitung ulang tiap render, jadi ikut batas server terbaru
   const error = errorBaca ?? (gambar && health ? cekBatas(gambar, health) : null)
+  const pesanError = error ?? errorKirim
   const penuh = health !== null && health.queue_length >= health.max_queue
 
   let alasan: string | null = null
@@ -105,9 +109,9 @@ export default function UpscalePanel({ health, sibuk, onSubmit }: Props) {
           </p>
         </div>
 
-        {error && (
+        {pesanError && (
           <p role="alert" className="rounded-[10px] border border-status-error p-3 text-sm text-status-error">
-            {error}
+            {pesanError}
           </p>
         )}
 
