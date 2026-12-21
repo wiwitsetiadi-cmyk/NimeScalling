@@ -13,3 +13,4 @@ opencv-python
 numpy
 requests
 tqdm
+scikit-image
