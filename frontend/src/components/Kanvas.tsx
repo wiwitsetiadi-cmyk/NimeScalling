@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { JobState, Kiriman } from '../hooks/useJob'
+import Hasil from './Hasil'
 
 function Berjalan({ mulai }: { mulai: number }) {
   const [sekarang, setSekarang] = useState(mulai)
@@ -15,13 +16,14 @@ function Berjalan({ mulai }: { mulai: number }) {
 interface Props {
   state: JobState
   onCobaLagi: (kiriman: Kiriman) => void
+  onBaru: () => void
 }
 
-export default function Kanvas({ state, onCobaLagi }: Props) {
+export default function Kanvas({ state, onCobaLagi, onBaru }: Props) {
   return (
     <section
       aria-live="polite"
-      className="flex min-h-80 flex-col items-center justify-center gap-3 rounded-2xl border border-border-subtle bg-surface p-4 text-center"
+      className="flex min-h-80 min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border-subtle bg-surface p-4 text-center"
     >
       {(state.fase === 'idle' || state.fase === 'ditolak') && (
         <>
@@ -50,13 +52,7 @@ export default function Kanvas({ state, onCobaLagi }: Props) {
       )}
 
       {state.fase === 'selesai' && (
-        <>
-          <p className="font-semibold text-status-success">Selesai</p>
-          <p className="text-sm text-secondary">
-            {state.job.input_width}×{state.job.input_height} → {state.job.output_width}×
-            {state.job.output_height} · {state.job.model} · {state.job.duration_seconds} detik
-          </p>
-        </>
+        <Hasil key={state.job.id} job={state.job} kiriman={state.kiriman} onBaru={onBaru} />
       )}
 
       {state.fase === 'gagal' && (

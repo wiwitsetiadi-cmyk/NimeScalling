@@ -6,17 +6,25 @@ import Dropzone from './Dropzone'
 interface Props {
   health: HealthResponse | null
   sibuk: boolean
+  putaran: number // naik saat "Proses Gambar Baru"
   errorKirim: string | null
   onGantiFile: () => void
   onSubmit: (gambar: GambarDipilih, model: ModelName, compare: boolean) => void
 }
 
-export default function UpscalePanel({ health, sibuk, errorKirim, onGantiFile, onSubmit }: Props) {
+export default function UpscalePanel({ health, sibuk, putaran, errorKirim, onGantiFile, onSubmit }: Props) {
   const [gambar, setGambar] = useState<GambarDipilih | null>(null)
   const [errorBaca, setErrorBaca] = useState<string | null>(null)
   const [model, setModel] = useState<ModelName>('foto')
   const [compare, setCompare] = useState(true)
   const urutan = useRef(0)
+  const [putaranLama, setPutaranLama] = useState(putaran)
+
+  if (putaran !== putaranLama) {
+    setPutaranLama(putaran)
+    setGambar(null)
+    setErrorBaca(null)
+  }
 
   async function pilih(file: File) {
     onGantiFile()
