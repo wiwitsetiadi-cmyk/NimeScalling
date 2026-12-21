@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react'
+import { getHealth } from './api/client'
 
 export default function App() {
   const [info, setInfo] = useState('Menghubungi server...')
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((r) => {
-        if (!r.ok) throw new Error()
-        return r.json()
-      })
+    getHealth()
       .then((data) => setInfo(JSON.stringify(data, null, 2)))
-      .catch(() => setInfo('Server belum bisa dihubungi, mungkin masih memuat model.'))
+      .catch((e: Error) => setInfo(e.message))
   }, [])
 
   return (
