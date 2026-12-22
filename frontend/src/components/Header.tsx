@@ -11,15 +11,15 @@ export default function Header({ health, error }: HealthState) {
   } else if (health) {
     label = penuh
       ? `Antrean penuh ${health.queue_length}/${health.max_queue}`
-      : `Online · Menunggu ${health.queue_length}/${health.max_queue}`
-    titik = penuh ? 'bg-accent-playful' : 'bg-status-success'
+      : `Online • Menunggu ${health.queue_length}/${health.max_queue}`
+    titik = penuh ? 'bg-accent-primary' : 'bg-status-success'
   }
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-surface px-4 py-3 sm:px-8">
       <div className="flex items-center gap-2">
-        <h1 className="text-[28px] font-black leading-tight">NimeScalling</h1>
-        <span className="rounded-full bg-accent-playful px-2 py-0.5 text-xs font-bold text-on-accent">
+        <h1 className="text-[28px] font-black leading-tight">NimeScaling</h1>
+        <span className="rounded-full border border-border-subtle bg-elevated px-2 py-0.5 text-xs font-semibold text-secondary">
           4x
         </span>
       </div>
@@ -29,7 +29,7 @@ export default function Header({ health, error }: HealthState) {
         popoverTarget="info-server"
         className="flex cursor-pointer items-center gap-2 rounded-full border border-border-subtle px-3 py-1.5 text-sm font-medium hover:bg-elevated focus-visible:outline-2 focus-visible:outline-accent-primary"
       >
-        <span aria-hidden="true" className={`size-2 rounded-full ${titik}`} />
+        <span aria-hidden="true" className={`size-1.5 rounded-full ${titik}`} />
         {label}
       </button>
 

@@ -32,8 +32,8 @@ export default function Dropzone({ gambar, batas, disabled, onPilih }: Props) {
         const file = e.dataTransfer.files[0]
         if (file && !disabled) onPilih(file)
       }}
-      className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed p-4 text-center focus-within:outline-2 focus-within:outline-accent-primary ${
-        diAtas ? 'border-accent-primary bg-elevated' : 'border-border-subtle hover:bg-elevated'
+      className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition-colors focus-within:outline-2 focus-within:outline-accent-primary ${
+        diAtas ? 'border-accent-primary bg-elevated' : 'border-border-strong hover:border-secondary hover:bg-elevated/50'
       }`}
     >
       <input
@@ -56,9 +56,16 @@ export default function Dropzone({ gambar, batas, disabled, onPilih }: Props) {
           </span>
         </>
       ) : (
-        <span className="py-4 text-sm font-medium">Klik atau seret gambar ke sini</span>
+        <>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-10 text-secondary">
+            <path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2" />
+            <path d="M12 12v9" />
+            <path d="m16 16-4-4-4 4" />
+          </svg>
+          <span className="text-sm font-medium">Klik atau seret gambar ke sini</span>
+        </>
       )}
-      <span className="text-xs text-secondary">{batas}</span>
+      <span className="mt-1 text-xs text-secondary">{batas}</span>
     </label>
   )
 }

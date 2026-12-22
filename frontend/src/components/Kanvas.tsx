@@ -31,13 +31,18 @@ export default function Kanvas({ state, onCobaLagi, onBaru }: Props) {
     <section
       ref={bagian}
       aria-live="polite"
-      className="flex min-h-80 min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border-subtle bg-surface p-4 text-center"
+      className="flex min-h-96 min-w-0 flex-col items-center justify-center gap-3 rounded-2xl border border-border-subtle bg-surface p-6 text-center"
     >
       {(state.fase === 'idle' || state.fase === 'ditolak') && (
         <>
-          <span aria-hidden="true" className="size-10 rounded-[10px] border-2 border-accent-playful" />
-          <p className="text-sm text-secondary">
-            Unggah gambar untuk memulai upscale 4x.
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-14 text-border-strong">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+          </svg>
+          <p className="font-medium">Unggah gambar untuk memulai upscale 4x</p>
+          <p className="max-w-xs text-sm text-secondary">
+            Mendukung JPEG, PNG, dan WebP. Hasilnya bisa dibandingkan dengan slider sebelum/sesudah.
           </p>
         </>
       )}

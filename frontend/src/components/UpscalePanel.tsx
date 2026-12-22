@@ -57,7 +57,7 @@ export default function UpscalePanel({ health, sibuk, errorServer, putaran, erro
         e.preventDefault()
         if (gambar && !error && !alasan && !sibuk) onSubmit(gambar, model, compare)
       }}
-      className="rounded-2xl border border-border-subtle bg-surface p-4"
+      className="rounded-2xl border border-border-subtle bg-surface p-6"
     >
       <fieldset disabled={sibuk} className="flex flex-col gap-4 disabled:opacity-60">
         <Dropzone
@@ -66,7 +66,7 @@ export default function UpscalePanel({ health, sibuk, errorServer, putaran, erro
           onPilih={pilih}
           batas={
             health
-              ? `Maks. ${health.max_upload_mb} MB · Sisi maks. ${health.max_input_side} px`
+              ? `Maks. ${health.max_upload_mb} MB • Sisi maks. ${health.max_input_side} px`
               : 'Batas tampil setelah server terhubung.'
           }
         />
@@ -97,7 +97,7 @@ export default function UpscalePanel({ health, sibuk, errorServer, putaran, erro
         </div>
 
         <p className="text-sm">
-          <span className="rounded-full bg-accent-playful px-2 py-0.5 text-xs font-bold text-on-accent">
+          <span className="rounded-full border border-border-subtle bg-elevated px-2.5 py-1 text-xs font-medium text-secondary">
             Skala output: 4x (tetap)
           </span>
         </p>
@@ -127,7 +127,7 @@ export default function UpscalePanel({ health, sibuk, errorServer, putaran, erro
         <button
           type="submit"
           disabled={!gambar || !!error || !!alasan}
-          className="cursor-pointer rounded-[10px] bg-accent-primary py-3 font-bold text-on-accent hover:bg-accent-primary-hover focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-[10px] bg-accent-primary py-3 font-bold text-on-accent enabled:hover:bg-accent-primary-hover focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-slate-800 disabled:text-slate-400"
         >
           Mulai Upscale
         </button>
